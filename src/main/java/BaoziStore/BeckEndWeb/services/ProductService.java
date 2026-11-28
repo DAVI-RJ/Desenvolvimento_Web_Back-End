@@ -1,5 +1,7 @@
 package BaoziStore.BeckEndWeb.services;
 
+import BaoziStore.BeckEndWeb.exception.BusinessException;
+import BaoziStore.BeckEndWeb.exception.InsufficientStockException;
 import BaoziStore.BeckEndWeb.models.Product;
 import BaoziStore.BeckEndWeb.repository.ProductRepository;
 
@@ -66,10 +68,14 @@ public class ProductService {
   public void destroy(Long id) {
     if (!repository.existsById(id)) {
       throw new RuntimeException("Prouct not found: " + id);
-  }
+    }
     Product p = findById(id);
-      p.setStock(0);
-      p.setStatus(false);
-      repository.save(p);         
-   }
+    p.setStock(0);
+    p.setStatus(false);
+    repository.save(p);         
+  }
+
+  private void syncStatusWithStock(Product product) {
+    product.setStatus(product.getStock() != null && product.getStock() > 0);
+  }
 }
