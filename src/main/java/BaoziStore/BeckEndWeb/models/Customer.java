@@ -18,20 +18,15 @@ public class Customer {
 
   private String name;
 
-  private LocalDate dateRegister
-  ;
+  private LocalDate dateRegister;
 
   // Construtor vazio obrigatório para o JPA
   public Customer() {
   }
 
-  public Customer(String name, LocalDate dateRegister
-
-  ) {
+  public Customer(String name, LocalDate dateRegister) {
     this.name = name;
-    this.dateRegister
-     = dateRegister
-    ;
+    this.dateRegister = dateRegister;
   }
 
   // Getters e Setters
@@ -52,13 +47,10 @@ public class Customer {
   }
 
   public LocalDate getDateRegister() {
-    return dateRegister
-    ;
+    return dateRegister;
   }
 
-  public void setDateRegister(LocalDate dateRegister
-
-  ) {
+  public void setDateRegister(LocalDate dateRegister) {
     this.dateRegister = dateRegister;
   }
 }
