@@ -4,30 +4,31 @@ import BaoziStore.BeckEndWeb.exception.BusinessException;
 import BaoziStore.BeckEndWeb.exception.InsufficientStockException;
 import BaoziStore.BeckEndWeb.models.Product;
 import BaoziStore.BeckEndWeb.repository.ProductRepository;
-
 import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
+
 import java.util.List;
 
 @Service 
 public class ProductService {
   private final ProductRepository repository; 
 
+  // Construtor 
   public ProductService (ProductRepository repository) {
     this.repository = repository;
   }
-
+  // Listar todos
   public List<Product> listAll(){
     return repository.findAll(); 
   }
-
+  // Lista um
   public Product findById(Long id){
     return repository.findById(id)
     .orElseThrow(() -> new RuntimeException("Product not found: " + id));
   }
 
-  @Transactional
+  @Transactional // transação de dados com operaçoes rollback 
   public Product save(Product data) {
     if (data.getStock() == null || data.getStock() < 0){
       throw new BusinessException("Estoque não pode ser negativo");
@@ -52,7 +53,7 @@ public class ProductService {
     return repository.save(p);
   }
 
-  // Reposição (entrada de mercadoria)
+  // Entrada de mercadoria
   @Transactional
   public Product increaseStock(Long id, int qty) {
     Product p = findById(id);
@@ -74,7 +75,7 @@ public class ProductService {
     p.setStatus(false);
     repository.save(p);         
   }
-
+  // Função validadora do status
   private void syncStatusWithStock(Product product) {
     product.setStatus(product.getStock() != null && product.getStock() > 0);
   }
