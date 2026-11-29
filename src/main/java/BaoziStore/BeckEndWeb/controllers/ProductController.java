@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import java.util.List;
 
 @RestController 
-@RequestMapping("/produtos")
+@RequestMapping("/products")
 public class ProductController {
   
   private final ProductService service;
