@@ -29,6 +29,13 @@ public class Order {
   // Construtor obrigatório para o JPA
   public Order() {}
 
+  // Construtor de conveniência
+  public Order(Customer customer, Product product, Integer qtd) {
+    this.customer = customer;
+    this.product = product;
+    this.qtd = qtd;
+  }
+
   // getters e setters
   public Long getId() { 
     return id; 

@@ -47,6 +47,6 @@ public class OrderService {
     if(!orderRepository.existsById(id)){
       throw new IllegalArgumentException("Pedido com o Id:" + id + "não existe.");
     }
-    return orderRepository.deleteById(id); 
+    orderRepository.deleteById(id); 
   } 
 }
